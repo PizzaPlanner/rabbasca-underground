@@ -47,6 +47,7 @@ function Rabbasca.Stabilizer.add_location(config)
     }
     for _, e in pairs(config.autoplace_entities or { }) do
         mod_data.data.planets[config.planet].autoplace_entities[e] = { }
+        table.insert(mod_data.data.cleanable_pois, e)
     end
     create_affinity_tech(config.planet)
 end

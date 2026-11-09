@@ -133,10 +133,13 @@ function M.replace_entities(surface, config, planet)
     local anomalies = config[planet].anomaly_replace_entities
     local progress  = M.get_repair_progress()
     local pois      = { }
-    for _, e in pairs(surface.find_entities_filtered{force = "neutral"}) do
+    for _, e in pairs(surface.find_entities_filtered{type = "resource"}) do
         if e.name == "rabbasca-warp-anomaly" then
             M.try_manifest(e, e.amount * progress, anomalies, pois)
         end
+        e.destroy{}
+    end
+    for _, e in pairs(surface.find_entities_filtered{ name = storage.stabilizer.config.cleanable_pois }) do
         e.destroy{}
     end
     for _, guaranteed in pairs(storage.stabilizer.warping.manifestations) do
