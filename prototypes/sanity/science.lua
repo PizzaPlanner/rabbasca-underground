@@ -24,7 +24,7 @@ util.merge {
     subgroup = "science-pack",
     order = "k-r[rabbasca]-2",
     weight = 1 * kg,
-    spoil_ticks = 3 * minute,
+    spoil_ticks = 4 * minute,
     spoil_result = "rabbasca-psychosis",
     destroyed_by_dropping_trigger = data.raw["item"]["rabbasca-psychosis"].spoil_to_trigger_result.trigger,
     spoil_quality_change = 1,

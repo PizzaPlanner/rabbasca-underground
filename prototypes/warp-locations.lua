@@ -21,7 +21,7 @@ Rabbasca.Stabilizer.add_location{
     filler_tile = "wetland-light-green-slime",
     lut = "__rabbasca-assets__/graphics/recolor/textures/lut-underground-gleba.png",
     anomaly_replace_entities = { 
-        { type = "resource", name = "rabbasca-yumako-mashup", probability = 0.0015, richness = 825, floor = "lowland-brown-blubber" }, 
+        { type = "resource", name = "rabbasca-yumako-mashup", probability = 0.0025, richness = 825, floor = "lowland-brown-blubber" }, 
     },
 }
 Rabbasca.Stabilizer.add_location{
@@ -38,7 +38,7 @@ Rabbasca.Stabilizer.add_location{
     filler_tile = "ice-rough",
     -- autoplace_entities = { "rabbasca-lithium-amide" },
     anomaly_replace_entities = { 
-        { type = "resource", name = "rabbasca-lithium-amide", probability = 0.008, richness = 410, floor = "volcanic-smooth-stone" }, 
+        { type = "resource", name = "rabbasca-lithium-amide", probability = 0.01, richness = 410, floor = "volcanic-smooth-stone" }, 
     },
     lut = "__rabbasca-assets__/graphics/recolor/textures/lut-underground-aquilo.png",
 }
