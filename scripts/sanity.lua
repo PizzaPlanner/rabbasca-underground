@@ -29,6 +29,10 @@ function M.do_panic_attack(event, quality)
     if from and from.valid then
         player = (from.is_entity_with_owner and from.last_user) or (from.type == "character" and from.player)
     end
+    if not storage.access_whitelist then
+        log("Invalid call to do_panic_attack from this event: "..serpent.line(event))
+        return
+    end
     if not (player and player.connected and player.character and storage.access_whitelist[player.index]) then
         local surface = from and from.surface or game.surfaces[event.surface_index]
         local pos = from and from.position or event.source_position
