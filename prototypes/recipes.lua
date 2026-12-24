@@ -74,6 +74,7 @@ data:extend {
             { type = "item", name = "lithium", amount = 5 },
             { type = "fluid", name = "ammonia", amount = 80 },
         },
+        auto_recycle = false,
         surface_conditions = { Rabbasca.only_underground() },
         categories = { "electromagnetics" },
         subgroup = "rabbasca-ug-processes",
