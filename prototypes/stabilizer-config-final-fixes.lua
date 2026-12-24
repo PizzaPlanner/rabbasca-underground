@@ -7,6 +7,12 @@ config.planet_count = planet_count
 local lut_step = 1 / (3 + 2 * planet_count)
 local current_lut_step = 0
 for planet, c in pairs(config.planets) do
+    -- Tech icon
+    data.raw["technology"]["rabbasca-stabilizer-on-"..planet].icons = Rabbasca.icons({
+        { proto = data.raw["planet"][planet], scale = 1, shift = {0, 16} },
+        { proto = data.raw["assembling-machine"]["rabbasca-warp-stabilizer"], scale = 0.5 },
+    }, 256) -- for rabbasca and other planets loading after underground
+
     -- Lighting
     current_lut_step = current_lut_step + lut_step
     table.insert(lut_table, {current_lut_step, "__rabbasca-assets__/graphics/recolor/textures/lut-white.png"})

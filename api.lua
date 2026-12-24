@@ -4,10 +4,6 @@ local function create_affinity_tech(planet)
   local tech_flex = {
     type = "technology",
     name = "rabbasca-stabilizer-on-"..planet,
-    icons = Rabbasca.icons({
-        { proto = data.raw["planet"][planet], scale = 1, shift = {0, 16} },
-        { proto = data.raw["assembling-machine"]["rabbasca-warp-stabilizer"], scale = 0.5 },
-    }, 256),
     enabled = false,
     rabbasca_underground_temporary = true,
     prerequisites = { "rabbasca-underground" },
