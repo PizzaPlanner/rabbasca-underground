@@ -74,6 +74,15 @@ function M.on_config_changed(handler)
     end
 end
 
+local RESOURCE_CACHE = { }
+for planet, data in pairs(prototypes.mod_data["rabbasca-stabilizer-config"].data.planets) do
+    for _, thing in pairs(data.anomaly_replace_entities) do
+        if thing.type == "resource" then
+            RESOURCE_CACHE[thing.signal or thing.name] = { chance = thing.probability or 0, planet = planet }
+        end
+    end
+end
+
 function M.update_logistic_section()
     local logi = game.forces.player.get_logistic_group(logistics_group_name())
     if not logi then
@@ -83,10 +92,11 @@ function M.update_logistic_section()
     if #logi.members == 0 then return end
     local l = logi.members[1]
     if storage.stabilizer then
-        l.filters = {
+        local progress = M.warp.get_repair_progress()
+        local filters = {
             {
                 value = { name = storage.stabilizer.current_location, type = "space-location", quality = "normal" },
-                min = storage.stabilizer.warping and 0 or M.warp.get_repair_progress() * 100,
+                min = storage.stabilizer.warping and 0 or progress * 100,
             },
             {
                 value = { name = "rabbasca-warp-anomaly", type = "item", quality = "normal" },
@@ -117,6 +127,14 @@ function M.update_logistic_section()
                 min = M.warp.get_next_anomaly_richness() * 100
             }
         }
+        local planets = M.warp.get_next_planet_chances()
+        for res, data in pairs(RESOURCE_CACHE) do
+            table.insert(filters, {
+                value = { name = res, type = "item", quality = "normal" },
+                min = data.chance * 1000 * (planets[data.planet] or 0) * progress
+            })
+        end
+        l.filters = filters
     else
         l.filters = { }
     end

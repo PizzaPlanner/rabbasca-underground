@@ -1,4 +1,5 @@
 local M = { }
+local MAP_RADIUS = 96
 
 function M.get_next_anomaly_richness()
     return 1 + (storage.stabilizer.extra_anomalies or 0)
@@ -98,17 +99,17 @@ function M.force_manifest(data, blocked_pois)
     return false
 end
 
-function M.try_manifest(source, chance_mult, possible_anomalies, existing_pois)
+function M.try_manifest(source, chance_mult, amount_mult, possible_anomalies, existing_pois)
     if chance_mult <= 0 then return end
     for _, new in pairs(possible_anomalies) do
-        local prob_total = (new.probability or 0) * chance_mult
+        local prob_total = (new.probability or 0) * chance_mult / 100
         for _, player in pairs(game.players) do
             player.create_local_flying_text { text = { "", string.format("Chance for manifestation: %.2f%%", prob_total * 100) }, surface = source.surface, position = source.position }
         end
         if prob_total >= math.random() then
             local p = {
                 name = new.name,
-                amount = (new.richness or 100) * math.random(8, 12) * chance_mult / 100,
+                amount = (new.richness or 100) * math.random(8, 12) * amount_mult / 100,
                 position = source.position,
                 quality = source.quality,
                 surface = source.surface,
@@ -116,10 +117,10 @@ function M.try_manifest(source, chance_mult, possible_anomalies, existing_pois)
                 force = source.force,
                 floor = new.floor
             }
-            if M.force_manifest(p, existing_pois) then return end
-            
+            if M.force_manifest(p, existing_pois) then return true end
         end
     end
+    return false
 end
 
 local function polar_to_xy(r, angle)
@@ -134,9 +135,6 @@ function M.replace_entities(surface, config, planet)
     local progress  = M.get_repair_progress()
     local pois      = { }
     for _, e in pairs(surface.find_entities_filtered{type = "resource"}) do
-        if e.name == "rabbasca-warp-anomaly" then
-            M.try_manifest(e, e.amount * progress, anomalies, pois)
-        end
         e.destroy{}
     end
     for _, e in pairs(surface.find_entities_filtered{ name = storage.stabilizer.config.cleanable_pois }) do
@@ -158,8 +156,9 @@ function M.replace_entities(surface, config, planet)
             game.print("[color=red][space-location=rabbasca-warp-stabilizer-site] Could not generate [entity="..guaranteed.name.."][/color]")
         end
     end
+    local amount_mult = M.get_next_anomaly_richness()
     for _, data in pairs(storage.stabilizer.selfmade_anomalies or { }) do
-        M.try_manifest({ position = data.position, quality = "normal", surface = surface }, data.amount * progress, anomalies)
+        M.try_manifest({ position = data.position, quality = "normal", surface = surface }, data.amount * progress, data.amount * amount_mult, anomalies)
         if data.text then data.text.destroy() end
     end
     storage.stabilizer.selfmade_anomalies = { }
@@ -171,12 +170,16 @@ function M.replace_entities(surface, config, planet)
 
     storage.stabilizer.anomalies.initial = 0
     storage.stabilizer.anomalies.entities = { }
-    local amount_mult = M.get_next_anomaly_richness()
     storage.stabilizer.extra_anomalies = 0
+    local MANIFEST_BASE_CHANCE = 100
     for _, e in pairs(surface.find_entities_filtered { name = "rabbasca-warp-anomaly" }) do
-        e.amount = e.amount * amount_mult
-        storage.stabilizer.anomalies.initial = storage.stabilizer.anomalies.initial + e.amount
-        table.insert(storage.stabilizer.anomalies.entities, e)
+        if M.try_manifest(e, MANIFEST_BASE_CHANCE * progress, e.amount * amount_mult, anomalies, pois) then
+            e.destroy { }
+        else
+            e.amount = e.amount * amount_mult
+            storage.stabilizer.anomalies.initial = storage.stabilizer.anomalies.initial + e.amount
+            table.insert(storage.stabilizer.anomalies.entities, e)
+        end
     end
 
     for _, e in pairs(surface.find_entities_filtered { type = { "offshore-pump", "mining-drill" } }) do
@@ -188,7 +191,6 @@ function M.replace_entities(surface, config, planet)
     end
 end
 
--- before: 8 * 233MS ../?? // after: 9 * 133MS ../566 // 17 * 125MS ../120 OR 5*26MS ../73 after reload
 function M.replace_tiles(surface)
     local planet = storage.stabilizer.warping.to
     surface.set_tiles(storage.stabilizer.flooring.tiles[planet], true)
@@ -297,9 +299,9 @@ function M.recalc_tiles()
         storage.stabilizer.flooring.tiles[planet] = { }
     end
 
-    for x = -96, 96 do
-    for y = -96, 96 do
-        if x*x + y*y <= 96 * 96 then
+    for x = -MAP_RADIUS, MAP_RADIUS do
+    for y = -MAP_RADIUS, MAP_RADIUS do
+        if x*x + y*y <= MAP_RADIUS * MAP_RADIUS then
             local pos = { x = x, y = y }
             local is_safe = storage.stabilizer.flooring.safe_tiles[pos.x + pos.y * 1000] ~= nil
             for planet, pdata in pairs(storage.stabilizer.config.planets) do
@@ -326,7 +328,7 @@ function M.relocate_floorthing(e)
                 on = nil
             }
             e.set_recipe("rabbasca-floor-stability-work")
-            if math.sqrt(e.position.x * e.position.x + e.position.y * e.position.y) > 96 then
+            if math.sqrt(e.position.x * e.position.x + e.position.y * e.position.y) > MAP_RADIUS then
                 for _, player in pairs(e.force.connected_players) do
                     player.unlock_achievement("rabbasca-out-of-bounds")
                 end

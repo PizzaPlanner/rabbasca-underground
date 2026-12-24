@@ -6,7 +6,7 @@ Rabbasca.Stabilizer.add_location{
     filler_tile = "volcanic-folds-warm",
     autoplace_entities = { },
     anomaly_replace_entities = { 
-        { type = "resource", name = "peat", probability = 0.0024, richness = 190, floor = "lowland-brown-blubber" },
+        { type = "resource", name = "peat", probability = 0.1, richness = 190, floor = "lowland-brown-blubber" },
     },
     lut = "__rabbasca-assets__/graphics/recolor/textures/lut-underground-vulcanus.png",
 }
