@@ -162,12 +162,14 @@ script.on_event(defines.events.on_lua_shortcut, function(event)
   storage.access_whitelist = storage.access_whitelist or { }
   if storage.access_whitelist[player.index] then 
     player.print({"rabbasca-extra.underground-access-signing-again"})
+    player.unlock_achievement("rabbasca-1-what")
     return
   end
   player.close_factoriopedia_gui()
   if storage.stabilizer and character.remove_item({ name = "rabbasca-warp-core", count = 1 }) > 0 then
     storage.access_whitelist[player.index] = true
     player.print({"rabbasca-extra.underground-access-granted"})
+    player.unlock_achievement("rabbasca-1-what")
   else 
     player.print({"rabbasca-extra.underground-access-signing-failed"})
   end

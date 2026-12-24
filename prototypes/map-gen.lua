@@ -11,11 +11,6 @@ data:extend {
   },
   {
     type = "noise-expression",
-    name = "rabbasca_underground_edge",
-    expression = "distance - 96"
-  },
-  {
-    type = "noise-expression",
     name = "rabbasca_underground_anomaly_chance",
     expression = "aquilo_spot_noise{seed = 4567801,\z
                                     count = 2,\z
