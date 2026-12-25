@@ -6,6 +6,16 @@ data:extend {
     hidden = true,
     hidden_in_factoriopedia = true
   },
+  {
+    type = "font",
+    name = "rabbasca-spacemap-mini",
+    size = 11,
+    from = "default-semibold",
+    border = true,
+    spacing = -0.5,
+    color = { 0.1, 0.7, 1 },
+    border_color = { 0.15, 0.15, 0.15 }
+  }
 }
 
 PlanetsLib:extend { 
@@ -14,18 +24,18 @@ PlanetsLib:extend {
     name = "rabbasca-underground",
     icon = "__rabbasca-assets__/graphics/by-hurricane/atom-forge-icon.png", 
     icon_size = 640,
-    hidden = true,
-    hidden_in_factoriopedia = false,
+    hidden = false,
+    hidden_in_factoriopedia = false, -- does nothing when hidden = true
     draw_orbit = false,
-    label_orientation = 0,
-    magnitude = 0.6,
+    label_orientation = 0.55,
+    magnitude = 0.45,
     starmap_icon_orientation = 0,
     subgroup = "satellites",
     -- subgroup = "rabbasca-warp-stabilizer",
     order = "c[gleba]-r[rabbasca]-a[surface]",
     orbit = {
-      orientation = 1,
-      distance = 1,
+      orientation = 0.45,
+      distance = 0.75,
       parent = {
         type = "planet",
         name = "aquilo",

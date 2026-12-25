@@ -265,6 +265,7 @@ function M.init_underground(surface)
     surface.create_global_electric_network()
     surface.request_to_generate_chunks({0, 0}, 3)
     surface.force_generate_chunk_requests()
+    surface.localised_name = { "space-location-name.rabbasca-underground-discovered" }
     storage.underground_seed_rng = storage.underground_seed_rng or game.create_random_generator(game.default_map_gen_settings.seed + 571681)
     local stab = surface.create_entity {
         name = "rabbasca-warp-stabilizer",
