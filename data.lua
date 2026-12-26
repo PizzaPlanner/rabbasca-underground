@@ -18,7 +18,7 @@ require("prototypes.warp-locations")
 require("prototypes.sounds")
 require("prototypes.insanity")
 require("prototypes.achievements")
--- require("prototypes.remote-access")
+require("prototypes.remote-access")
 
 require("compatibility.lignumis")
 require("compatibility.auto-deconstruct")

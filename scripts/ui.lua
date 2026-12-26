@@ -270,6 +270,17 @@ function M.set_remote_access_ui(player)
                 items = items,
                 selected_index = selected
             }
+            local cam = frame.add{ name = "cam0", style = "entity_frame", type = "frame" }.add {
+                type = "camera",
+                name = "target_cam",
+                position = target.position,
+                surface_index = target.surface_index,
+                zoom = 0.3
+            }
+            cam.parent.style.padding = 0
+            cam.style.horizontally_stretchable = true
+            cam.style.vertically_stretchable   = true
+            cam.style.minimal_height = 128
         end
     end
 end
