@@ -34,6 +34,11 @@ data:extend{
         hidden = true,
         recipe = "rabbasca-abandon-stabilizer"
       },
+      {
+        type = "unlock-recipe",
+        hidden = true,
+        recipe = "rabbasca-stabilizer-warp-sequence"
+      },
     },
     unit = {
       time = 60,
@@ -484,107 +489,63 @@ data:extend{
 },
 {
     type = "technology",
-    name = "rabbasca-warp-stabilizer-powerspike-1-unlock",
-    icons = Rabbasca.icons({
-      {proto = data.raw["recipe"]["rabbasca-stabilizer-warp-sequence"]},
-      {proto = data.raw["item"]["rabbasca-progress-powerspike"]},
-    }, 256),
-    prerequisites = { "rabbasca-anomaly-studies-1" },
+    name = "rabbasca-nearby-access",
+    icon = "__rabbasca-assets__/graphics/recolor/icons/nearby-access.png",
+    icon_size = 64,
+    prerequisites = { "rabbasca-warpfield-science-pack" },
     effects = {
       {
         type = "unlock-recipe",
-        recipe = "rabbasca-stabilizer-warp-sequence"
+        recipe = "rabbasca-remote-access-chest"
       },
     },
-    localised_name = { "recipe-name.rabbasca-stabilizer-warp-sequence" },
-    research_trigger =
-    {
-      type = "scripted",
-      trigger_description = { "rabbasca-extra.trigger-unlock-powerspike", tostring(1) }
-    }
+    unit = {
+      time = 60,
+      count = 2000,
+      ingredients = {
+        {"metallurgic-science-pack", 1},
+        {"electromagnetic-science-pack", 1},
+        {"automation-science-pack", 1},
+        {"logistic-science-pack", 1},
+        {"chemical-science-pack", 1},
+        {"cryogenic-science-pack", 1},
+        {"utility-science-pack", 1},
+        {"production-science-pack", 1},
+        {"athletic-science-pack", 1},
+        {"rabbasca-warpfield-science-pack", 1},
+      }
+    },
 },
 {
     type = "technology",
-    name = "rabbasca-warp-stabilizer-powerspike-3-unlock",
+    name = "rabbasca-powerspike-upgrades",
     icons = Rabbasca.icons({
-      {proto = data.raw["item"]["rabbasca-collector-pylon"]},
-      {proto = data.raw["item"]["rabbasca-progress-powerspike"]},
+      {proto = data.raw["item"]["rabbasca-powerspike"]},
     }, 256),
-    prerequisites = { "rabbasca-warp-stabilizer-powerspike-1-unlock" },
+    rabbasca_underground_temporary = true,
+    prerequisites = { "rabbasca-anomaly-studies-1" },
     effects = {
       {
         type = "unlock-recipe",
         recipe = "rabbasca-collector-pylon"
       },
-    },
-    localised_name = { "entity-name.rabbasca-collector-pylon" },
-    research_trigger =
-    {
-      type = "scripted",
-      trigger_description = { "rabbasca-extra.trigger-unlock-powerspike", tostring(3) }
-    }
-  },
-  {
-    type = "technology",
-    name = "rabbasca-warp-stabilizer-powerspike-5-unlock",
-    icons = Rabbasca.icons({
-      {proto = data.raw["item"]["rabbasca-stability-pylon"]},
-      {proto = data.raw["item"]["rabbasca-progress-powerspike"]},
-    }, 256),
-    prerequisites = { "rabbasca-warp-stabilizer-powerspike-3-unlock" },
-    effects = {
       {
         type = "unlock-recipe",
         recipe = "rabbasca-stability-pylon"
       },
-    },
-    localised_name = { "entity-name.rabbasca-stability-pylon" },
-    research_trigger =
-    {
-      type = "scripted",
-      trigger_description = { "rabbasca-extra.trigger-unlock-powerspike", tostring(5) }
-    }
-  },
-  {
-    type = "technology",
-    name = "rabbasca-warp-stabilizer-powerspike-6-unlock",
-    icons = Rabbasca.icons({
-      {proto = data.raw["item-with-inventory"]["rabbasca-warp-cell-recharging"]},
-      {proto = data.raw["item"]["rabbasca-progress-powerspike"]},
-    }, 256),
-    prerequisites = { "rabbasca-warp-stabilizer-powerspike-5-unlock" },
-    effects = {
       {
         type = "unlock-recipe",
         recipe = "rabbasca-warp-cell-recharging"
       },
-    },
-    localised_name = { "item-name.rabbasca-warp-cell-recharging" },
-    research_trigger =
-    {
-      type = "scripted",
-      trigger_description = { "rabbasca-extra.trigger-unlock-powerspike", tostring(6) }
-    }
-  },
-  {
-    type = "technology",
-    name = "rabbasca-warp-stabilizer-powerspike-10-unlock",
-    icons = Rabbasca.icons({
-      {proto = data.raw["item-with-inventory"]["rabbasca-warp-cell"]},
-      {proto = data.raw["item"]["rabbasca-progress-powerspike"]},
-    }, 256),
-    prerequisites = { "rabbasca-warp-stabilizer-powerspike-6-unlock" },
-    effects = {
       {
         type = "unlock-recipe",
         recipe = "rabbasca-expand-warpcell-inventory"
       },
     },
-    localised_name = { "item-name.rabbasca-warp-cell-recharging" },
     research_trigger =
     {
       type = "scripted",
-      trigger_description = { "rabbasca-extra.trigger-unlock-powerspike", tostring(10) }
+      trigger_description = { "rabbasca-extra.trigger-unlock-upgrades" }
     }
-  },
+},
 }

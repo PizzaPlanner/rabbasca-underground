@@ -199,6 +199,7 @@ function M.warp_to(data)
             storage.stabilizer.next.weights[p] = ((storage.stabilizer.next.weights[p] or 0) + 1) * 2
         end
     end
+    storage.stabilizer.entity.set_recipe("rabbasca-warp-trace")
     storage.stabilizer.next.seed = storage.underground_seed_rng(10000000)
     storage.stabilizer.entity.disabled_by_script = true
     storage.stabilizer.entity.custom_status = { diode = defines.entity_status_diode.yellow, label = {"", "Warping"} }

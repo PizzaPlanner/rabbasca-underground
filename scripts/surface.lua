@@ -103,9 +103,9 @@ function M.try_manifest(source, chance_mult, amount_mult, possible_anomalies, ex
     if chance_mult <= 0 then return end
     for _, new in pairs(possible_anomalies) do
         local prob_total = (new.probability or 0) * chance_mult / 100
-        for _, player in pairs(game.players) do
-            player.create_local_flying_text { text = { "", string.format("Chance for manifestation: %.2f%%", prob_total * 100) }, surface = source.surface, position = source.position }
-        end
+        -- for _, player in pairs(game.players) do
+        --     player.create_local_flying_text { text = { "", string.format("Chance for manifestation: %.2f%%", prob_total * 100) }, surface = source.surface, position = source.position }
+        -- end
         if prob_total >= math.random() then
             local p = {
                 name = new.name,
@@ -156,9 +156,10 @@ function M.replace_entities(surface, config, planet)
             game.print("[color=red][space-location=rabbasca-warp-stabilizer-site] Could not generate [entity="..guaranteed.name.."][/color]")
         end
     end
-    local amount_mult = M.get_next_anomaly_richness()
+    local amount_mult = M.get_next_anomaly_richness() * (0.1 + 0.9 * progress * progress)
+    local chance_mult = 0.2 + 0.8 * progress
     for _, data in pairs(storage.stabilizer.selfmade_anomalies or { }) do
-        M.try_manifest({ position = data.position, quality = "normal", surface = surface }, data.amount * progress, data.amount * amount_mult, anomalies)
+        M.try_manifest({ position = data.position, quality = "normal", surface = surface }, data.amount * chance_mult, data.amount * amount_mult, anomalies)
         if data.text then data.text.destroy() end
     end
     storage.stabilizer.selfmade_anomalies = { }
@@ -173,7 +174,7 @@ function M.replace_entities(surface, config, planet)
     storage.stabilizer.extra_anomalies = 0
     local MANIFEST_BASE_CHANCE = 100
     for _, e in pairs(surface.find_entities_filtered { name = "rabbasca-warp-anomaly" }) do
-        if M.try_manifest(e, MANIFEST_BASE_CHANCE * progress, e.amount * amount_mult, anomalies, pois) then
+        if M.try_manifest(e, MANIFEST_BASE_CHANCE * chance_mult, e.amount * amount_mult, anomalies, pois) then
             e.destroy { }
         else
             e.amount = e.amount * amount_mult

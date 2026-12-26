@@ -149,8 +149,9 @@ data:extend {
         energy_required = 20,
         ingredients = {
             { type = "item", name = "rabbasca-powerspike", amount = 1 },
-            { type = "item", name = "harenic-stabilizer",amount = 5 },
-            { type = "item", name = "carbon-fiber",amount = 5 },
+            { type = "item", name = "harenic-stabilizer", amount = 5 },
+            { type = "item", name = "carbon-fiber", amount = 5 },
+            { type = "item", name = "low-density-structure", amount = 4 },
         },
         results = { { type = "item", name ="rabbasca-stability-pylon", amount = 1, affected_by_quality = false } },
         categories = { "rabbasca-warp-stabilizer" },
@@ -172,6 +173,7 @@ data:extend {
         ingredients = {
             { type = "item", name = "rabbasca-powerspike",  amount = 1 },
             { type = "item", name = "superconductor", amount = 20 },
+            { type = "item", name = "tungsten-plate", amount = 7 },
         },
         results = { { type = "item", name = "rabbasca-collector-pylon", amount = 1, affected_by_quality = false } },
         categories = { "rabbasca-warp-stabilizer" },
@@ -221,7 +223,8 @@ data:extend {
             { icon = "__base__/graphics/icons/signal/signal-stack-size.png", scale = 0.5, shift = { 8, 8 } },
         }),
         ingredients = {
-            { type = "item", name = "rabbasca-warp-anomaly", amount = 200 },
+            { type = "item", name = "rabbasca-warp-anomaly", amount = 100 },
+            { type = "item", name = "rabbasca-quantum-device", amount = 10 },
             { type = "item", name = "rabbasca-powerspike", amount = 2 },
         },
         results = { },
@@ -310,6 +313,7 @@ data:extend {
         {
             primary = { 0.85, 0.42, 1 }
         },
+        ingredients = { { type = "item", name = "rabbasca-warpfield-excitement-rod", amount = 4 } },
         categories = { "rabbasca-warp-stabilizer" },
         subgroup = "rabbasca-events",
         order = "a[stabilizer]-a",

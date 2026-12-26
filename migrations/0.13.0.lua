@@ -6,10 +6,8 @@ end
 if not storage.stabilizer then return end
 
 local techs = storage.stabilizer.entity.force.technologies
-local spikes = storage.stabilizer.powerspikes.created
-for i = 1, spikes + 1 do
-    local tech = techs["rabbasca-warp-stabilizer-powerspike-"..i.."-unlock"]
-    if tech then tech.research_recursive() end
+if storage.stabilizer.powerspikes.created > 0 then
+    techs["rabbasca-powerspike-upgrades"].research_recursive()
 end
 
 local inv = storage.stabilizer.fuel.inventory

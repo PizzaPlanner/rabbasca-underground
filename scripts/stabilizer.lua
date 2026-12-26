@@ -9,9 +9,9 @@ function M.progress_powerspike(num)
         storage.stabilizer.powerspikes.created = storage.stabilizer.powerspikes.created + 1
         storage.stabilizer.powerspikes.required = M.get_powerspike_required(storage.stabilizer.powerspikes.created)
         storage.stabilizer.powerspikes.next = storage.stabilizer.powerspikes.next + storage.stabilizer.powerspikes.required
-        local techs = storage.stabilizer.entity.force.technologies
-        local tech = techs["rabbasca-warp-stabilizer-powerspike-"..storage.stabilizer.powerspikes.created.."-unlock"]
         storage.stabilizer.entity.force.print({ "rabbasca-extra.generated-powerspike", storage.stabilizer.powerspikes.created, storage.stabilizer.powerspikes.required }, { sound_path = "utility/achievement_unlocked" })
+        local techs = storage.stabilizer.entity.force.technologies
+        local tech = techs["rabbasca-powerspike-upgrades"]
         if tech and not tech.researched then
             tech.research_recursive()
             if tech.prototype.effects then
@@ -148,8 +148,11 @@ function M.update_crafting()
     if recipe == "rabbasca-warp-trace" then
         -- nothing
     elseif recipe == "rabbasca-stabilizer-warp-sequence" then
+        if storage.stabilizer.entity.crafting_progress == 0 and warp.get_repair_progress() >= 0.5 then
+            storage.stabilizer.entity.crafting_progress = 0.01
+        end
         if not warp.is_box_safe({left_top = { x = -4, y = -4 }, right_bottom = { x = 4, y = 4 }}) then
-            storage.stabilizer.entity.crafting_progress = 0
+            storage.stabilizer.entity.crafting_progress = math.min(storage.stabilizer.entity.crafting_progress, 0.1)
             if game.tick % 240 == 0 then
                 for _, player in pairs(storage.stabilizer.entity.force.players) do
                     player.create_local_flying_text { text = {"rabbasca-extra.warp-paused-not-safe" }, surface = storage.stabilizer.entity.surface, position = storage.stabilizer.entity.position }

@@ -285,6 +285,7 @@ local minelon = {
         initial_fuel = "rabbasca-warp-cell-internal",
         initial_fuel_percent = 0.001,
         fuel_categories = { "rabbasca-warp-anomaly" },
+        render_no_power_icon = false
     },
     surface_conditions = { Rabbasca.only_underground(true) },
     placeable_by = { item = "rabbasca-collector-pylon", count = 1 },
