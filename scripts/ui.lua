@@ -186,6 +186,11 @@ function M.set_cell_ui(player, item)
     local data = item.item_number and storage.stabilizer.fuel.cells[item.item_number]
     if (not data) or (item.owner_location and item.owner_location.surface) then
         data = fuel.untether(item.item, true)
+        if not data then
+            player.create_local_flying_text { text = { "rabbasca-extra.store-warpcell-failed" }, create_at_cursor = true }
+            M.confirm_cell_selection(player)
+            return
+        end
         item = data.item.item_stack
         storage.assign_cell[player.index] = item
     end

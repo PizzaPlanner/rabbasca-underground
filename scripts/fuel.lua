@@ -116,7 +116,14 @@ function M.register_consumer(e)
 end
 
 function M.create_inventory()
-    return game.create_inventory(80, { "rabbasca-extra.warp-cell-inventory-title" })
+    return game.create_inventory(10, { "rabbasca-extra.warp-cell-inventory-title" })
 end
+
+script.on_event(prototypes.recipe["rabbasca-expand-warpcell-inventory"].on_crafted_event, function(_)
+    if not storage.stabilizer then return end
+    local inv = storage.stabilizer.fuel.inventory
+    if not inv then return end
+    inv.resize(#inv + 5)
+end)
 
 return M

@@ -154,7 +154,7 @@ data:extend {
         },
         results = { { type = "item", name ="rabbasca-stability-pylon", amount = 1, affected_by_quality = false } },
         categories = { "rabbasca-warp-stabilizer" },
-        order = "0",
+        order = "b[devices]-floor",
         overload_multiplier = 1,
         allow_inserter_overload = false,
         hide_from_player_crafting = true,
@@ -175,6 +175,7 @@ data:extend {
         },
         results = { { type = "item", name = "rabbasca-collector-pylon", amount = 1, affected_by_quality = false } },
         categories = { "rabbasca-warp-stabilizer" },
+        order = "b[devices]-extractor",
         overload_multiplier = 1,
         allow_inserter_overload = false,
         auto_recycle = false,
@@ -185,14 +186,22 @@ data:extend {
         name = "rabbasca-warp-cell-recharging",
         enabled = false,
         energy_required = 20,
+        icons = Rabbasca.icons({
+            { proto = data.raw["item-with-inventory"]["rabbasca-warp-cell-recharging"] },
+        }),
         ingredients = {
             { type = "item", name = "rabbasca-warp-anomaly", amount = 100 },
             { type = "item", name = "rabbasca-restored-knowledge", amount = 1 },
             { type = "item", name = "rabbasca-powerspike", amount = 1 },
         },
-        results = { { type = "item", name = "rabbasca-warp-cell-recharging", amount = 1, always_fresh = true, affected_by_quality = false } },
+        results = { 
+            { type = "item", name = "rabbasca-warp-cell-recharging", amount = 1, always_fresh = true, affected_by_quality = false },
+            { type = "item", name = "rabbasca-warp-cell-recharging", amount = 1, always_fresh = true, affected_by_quality = false } 
+        },
+        main_product = "rabbasca-warp-cell-recharging",
         categories = { "rabbasca-warp-stabilizer" },
-        order = "0",
+        subgroup = "rabbasca-events",
+        order = "w[cell-new]",
         overload_multiplier = 1,
         allow_inserter_overload = false,
         hide_from_player_crafting = true,
@@ -201,6 +210,33 @@ data:extend {
         crafting_machine_tint = {
             primary = { 0.95, 0.83, 0.14 }
         },
+    },
+    {
+        type = "recipe",
+        name = "rabbasca-expand-warpcell-inventory",
+        enabled = false,
+        energy_required = 20,
+        icons = Rabbasca.icons({
+            { proto = data.raw["item-with-inventory"]["rabbasca-warp-cell"] },
+            { icon = "__base__/graphics/icons/signal/signal-stack-size.png", scale = 0.5, shift = { 8, 8 } },
+        }),
+        ingredients = {
+            { type = "item", name = "rabbasca-warp-anomaly", amount = 200 },
+            { type = "item", name = "rabbasca-powerspike", amount = 2 },
+        },
+        results = { },
+        categories = { "rabbasca-warp-stabilizer" },
+        subgroup = "rabbasca-events",
+        order = "w[cell-expand]",
+        overload_multiplier = 1,
+        allow_inserter_overload = false,
+        hide_from_player_crafting = true,
+        allow_productivity = false,
+        auto_recycle = false,
+        crafting_machine_tint = {
+            primary = { 0.95, 0.83, 0.14 }
+        },
+        raise_on_crafted = true
     },
     {
         type = "recipe",
