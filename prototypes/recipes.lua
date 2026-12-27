@@ -31,7 +31,13 @@ data:extend {
         type = "item-subgroup",
         name = "rabbasca-events",
         group = "rabbasca-extensions",
-        order = "2[stabilizer-functions]"
+        order = "3[stabilizer-functions]"
+    },
+    {
+        type = "item-subgroup",
+        name = "rabbasca-treasurehunt",
+        group = "rabbasca-extensions",
+        order = "2[stabilizer-locations]"
     },
     {
         type = "recipe",
@@ -130,7 +136,7 @@ data:extend {
         enabled = false,
         energy_required = 8,
         ingredients = { 
-            { type = "item", name = "rabbasca-warp-trace", amount = 25 },
+            { type = "item", name = "rabbasca-warp-trace", amount = 20 },
             { type = "item", name = "rabbasca-lithium-amide", amount = 25 },
             { type = "fluid", name = "fluorine", amount = 100 } },
         results = { { type = "item", name = "rabbasca-warpfield-excitement-rod", amount = 4 } },
@@ -202,8 +208,8 @@ data:extend {
         },
         main_product = "rabbasca-warp-cell-recharging",
         categories = { "rabbasca-warp-stabilizer" },
-        subgroup = "rabbasca-events",
-        order = "w[cell-new]",
+        -- subgroup = "rabbasca-events",
+        -- order = "w[cell-new]",
         overload_multiplier = 1,
         allow_inserter_overload = false,
         hide_from_player_crafting = true,
@@ -229,8 +235,8 @@ data:extend {
         },
         results = { },
         categories = { "rabbasca-warp-stabilizer" },
-        subgroup = "rabbasca-events",
-        order = "w[cell-expand]",
+        subgroup = "rabbasca-warp-stabilizer",
+        order = "w[warp-anomaly]-b[cell-expand]",
         overload_multiplier = 1,
         allow_inserter_overload = false,
         hide_from_player_crafting = true,
@@ -313,10 +319,34 @@ data:extend {
         {
             primary = { 0.85, 0.42, 1 }
         },
-        ingredients = { { type = "item", name = "rabbasca-warpfield-excitement-rod", amount = 4 } },
+        results = {
+            { type = "item", name = "rabbasca-progress-powerspike", amount = 50, always_fresh = false --[[just for informational purposes]], show_details_in_recipe_tooltip = false, affected_by_quality = false },
+        },
         categories = { "rabbasca-warp-stabilizer" },
         subgroup = "rabbasca-events",
         order = "a[stabilizer]-a",
+        hide_from_signal_gui = false
+    },
+    {
+        type = "recipe",
+        name = "rabbasca-stabilizer-warp-sequence-unlock",
+        icons = Rabbasca.icons({
+            { icon = "__rabbasca-assets__/graphics/icons/warp.png" },
+            { icon = "__base__/graphics/icons/signal/signal-unlock.png", scale = 0.5, tint = { 0, 1, 0 }, shift = { 8, 8 } }
+        }),
+        enabled = false,
+        hide_from_player_crafting = true,
+        raise_on_crafted = true,
+        energy_required = 5,
+        allow_productivity = false,
+        crafting_machine_tint =
+        {
+            primary = { 0.44, 0.62, 0.5 }
+        },
+        ingredients = { { type = "item", name = "rabbasca-warpfield-excitement-rod", amount = 8 } },
+        categories = { "rabbasca-warp-stabilizer" },
+        subgroup = "rabbasca-events",
+        order = "a[stabilizer]-a0",
         hide_from_signal_gui = false
     },
     {
@@ -562,7 +592,7 @@ data:extend {
         ingredients = { { type = "item", name = "rabbasca-lithium-amide", amount = 5 } },
         results = { { type = "item", name = "rabbasca-progress-hunt", amount = 1, always_fresh = true, show_details_in_recipe_tooltip = false} },
         categories = { "rabbasca-relichunter" },
-        subgroup = "rabbasca-events",
+        subgroup = "rabbasca-treasurehunt",
         order = "h[hunter]-a[relics]"
     },
     {
@@ -581,7 +611,7 @@ data:extend {
         ingredients = { { type = "item", name = "rabbasca-lithium-amide", amount = 5 } },
         results = { { type = "item", name = "rabbasca-progress-hunt", amount = 1, always_fresh = true, show_details_in_recipe_tooltip = false } },
         categories = { "rabbasca-relichunter" },
-        subgroup = "rabbasca-events",
+        subgroup = "rabbasca-treasurehunt",
         order = "h[hunter]-b[anomalies]"
     },
     {

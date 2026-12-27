@@ -12,6 +12,16 @@ for planet, c in pairs(config.planets) do
         { proto = data.raw["planet"][planet], scale = 1, shift = {0, 16} },
         { proto = data.raw["assembling-machine"]["rabbasca-warp-stabilizer"], scale = 0.5 },
     }, 256) -- for rabbasca and other planets loading after underground
+    data.raw["recipe"]["rabbasca-hunt-planet-"..planet].icons = Rabbasca.icons({
+        { proto = data.raw["planet"][planet], scale = 1 },
+        { proto = data.raw["virtual-signal"]["signal-map-marker"], scale = 0.5, shift = {8, 8} },
+    })
+    local on_tech = data.raw["technology"]["rabbasca-stabilizer-on-"..planet]
+    for other_planet, _ in pairs(config.planets) do
+        if other_planet ~= planet then
+            table.insert(on_tech.effects, { type = "unlock-recipe", recipe = "rabbasca-hunt-planet-"..other_planet })
+        end
+    end
 
     -- Lighting
     current_lut_step = current_lut_step + lut_step

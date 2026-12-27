@@ -87,6 +87,15 @@ function M.on_warp_underground(event)
     end
 end
 
+function M.increase_planet_odds(planet, odds)
+    local next = storage.stabilizer.next
+    if not (next and table_size(next.weights) > 0) then return end
+    for p, w in pairs(next.weights) do
+        local change = p == planet and odds or -odds
+        next.weights[p] = w * (1 + change)
+    end
+end
+
 function M.get_next_planet()
     local next = storage.stabilizer.next
     if not (next and table_size(next.weights) > 0) then return "rabbasca" end
@@ -174,6 +183,15 @@ function M.hunt_relicary(data)
     end
 end
 
+function M.unlock_free_warp()
+    if not storage.stabilizer then return end
+    storage.stabilizer.free_warp_active = true
+end
+
+function M.is_warp_unlocked()
+    return storage.stabilizer.free_warp_active or M.get_repair_progress() >= 0.5
+end
+
 function M.warp_to(data)
     if storage.stabilizer.warping then return end
     data = data or { }
@@ -188,6 +206,7 @@ function M.warp_to(data)
     local surface = game.surfaces[storage.stabilizer.surface]
     if not (surface and config.planets[data.planet]) then log("error: stabilizer could not warp to "..data.planet) return end
 
+    storage.stabilizer.free_warp_active = nil
     storage.stabilizer.warping = { to = data.planet, warp_tick = game.tick + 90, finished_tick = game.tick + 180,
                                    manifestations = data.guaranteed_manifestations }
     surface.ticks_per_day = 180 * (config.planet_count + 1.5)
@@ -205,8 +224,10 @@ function M.warp_to(data)
     storage.stabilizer.entity.custom_status = { diode = defines.entity_status_diode.yellow, label = {"", "Warping"} }
 end
 
-script.on_event(prototypes.recipe["rabbasca-stabilizer-warp-sequence"].on_crafted_event, function(_)
-    M.warp_to()
-end)
+for planet, _ in pairs(prototypes.mod_data["rabbasca-stabilizer-config"].data.planets) do
+    script.on_event(prototypes.recipe["rabbasca-hunt-planet-"..planet].on_crafted_event, function(_)
+        M.increase_planet_odds(planet, 0.03)
+    end) 
+end
 
 return M

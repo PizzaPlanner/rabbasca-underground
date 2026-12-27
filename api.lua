@@ -16,11 +16,28 @@ local function create_affinity_tech(planet)
         trigger_description = { "rabbasca-extra.trigger-rabbasca-warp-current", planet }
     }
   }
+  local hunter_recipe = {
+    type = "recipe",
+    name = "rabbasca-hunt-planet-"..planet,
+    hide_from_signal_gui = false,
+    enabled = false,
+    hide_from_player_crafting = true,
+    can_set_quality = false,
+    energy_required = 10,
+    auto_recycle = false,
+    ingredients = { { type = "item", name = "rabbasca-warp-anomaly", amount = 15 } },
+    localised_name = { "recipe-name.rabbasca-hunt-planet", { "space-location-name."..planet } },
+    localised_description = { "recipe-description.rabbasca-hunt-planet" },
+    raise_on_crafted = true,
+    categories = { "rabbasca-relichunter" },
+    subgroup = "rabbasca-treasurehunt",
+    order = "h[hunter]-p[planet]"
+  }
   local mod_data = data.raw["mod-data"]["rabbasca-stabilizer-config"]
   mod_data.data.planets[planet].tech = tech_flex.name
 --   mod_data.data.planets[planet].tech_prep = tech_pre.name
   data:extend{
-    -- tech_pre,
+    hunter_recipe,
     tech_flex,
   }
 end

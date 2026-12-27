@@ -2,25 +2,30 @@
 Version: 0.13.0
 Date: ????
   Changes:
-    - Resource manifestation no longer depends on current location anomalies, so 100% stability now always gives highest manifestation chances
-    - The underground logistics group now also exports the chances for all resources to appear on warp
-    - Added a new achievement
-    - Renamed the planet from warpfield stabilizer site to anomaly sectors
+    - Resource manifestation chance from anomalies no longer depends on stability (except for selfmade anomalies)
+    - At least one resource patch per warp is now guaranteed
+    - Warping now requires either a stability of at least 50% or crafting an unlock recipe
+    - Warping at 100% stability now grants bonus powerspike progress
+    - The underground logistics group now also exports the chances for the next planet
     - The planet is now shown on the space map and in factoriopedia
-    - Initiate warp recipe now costs 4 warpfield excitement rods when below 50% stability
+    - Added headstart technologies, giving bonus items on underground restarts
     - All powerspike upgrades are now unlocked after generating the first powerspike
     - Warp cell storage now starts at 10 slots and can be expanded with powerspikes
+    - Renamed the planet from warpfield stabilizer site to anomaly sectors
     - Added new reward: Short-range access point
+    - Added a new achievement
+    - Added simulation for anomaly amplification
+    - The stabilizer now plays its fuel alert below 50% (was below 25%)
   Balancing:
     - Inactive warp cell recipe now produces two cells instead of one
-    - Adjusted resource manifest chances
-    - Resource yield now scales with stability of previous location
     - Increased yumako mash yield of rot piles by 50%
     - Additional yield from locate spacetime anomaly now also applies to all manifested resources
     - Adjusted powerspike level curve so that the first 10 levels are faster to unlock
-    - Increased imaginary science pack spoil time (3min -> 4 min)
+    - Increased imaginary science pack spoil time (3min -> 4min)
+    - Decreased trace cost of warpfield excitement rod (25 -> 20)
     - Structural integrity device now also requires low density structure to craft
     - Anomaly extractor now also requires tungsten plate to craft
+    - Increased anomaly storage inventory size (9 -> 19)
   Bugfixes:
     - Fixed a crash when something creates underground-exclusive items before the player went to space
     - Fixed lithium would recycle into lithium amide

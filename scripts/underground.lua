@@ -74,15 +74,6 @@ function M.on_config_changed(handler)
     end
 end
 
-local RESOURCE_CACHE = { }
-for planet, data in pairs(prototypes.mod_data["rabbasca-stabilizer-config"].data.planets) do
-    for _, thing in pairs(data.anomaly_replace_entities) do
-        if thing.type == "resource" then
-            RESOURCE_CACHE[thing.signal or thing.name] = { chance = thing.probability or 0, planet = planet }
-        end
-    end
-end
-
 function M.update_logistic_section()
     local logi = game.forces.player.get_logistic_group(logistics_group_name())
     if not logi then
@@ -128,10 +119,10 @@ function M.update_logistic_section()
             }
         }
         local planets = M.warp.get_next_planet_chances()
-        for res, data in pairs(RESOURCE_CACHE) do
+        for planet, chance in pairs(planets) do
             table.insert(filters, {
-                value = { name = res, type = "item", quality = "normal" },
-                min = data.chance * 1000 * (planets[data.planet] or 0) * progress
+                value = { name = "rabbasca-hunt-planet-"..planet, type = "recipe", quality = "normal" },
+                min = chance * 100
             })
         end
         l.filters = filters
@@ -152,8 +143,9 @@ function M.on_stabilizer_died(id)
         end
         for _, tech in pairs(storage.stabilizer.config.per_surface_techs) do
             game.forces.player.technologies[tech].researched = false
-            -- game.forces.player.technologies[tech].enabled    = false
         end
+        local current = game.forces.player.technologies["rabbasca-stabilizer-on-"..storage.stabilizer.current_location]
+        if current then current.enabled = false end
         if storage.stabilizer.fuel.inventory then
             storage.stabilizer.fuel.inventory.destroy()
         end
@@ -179,7 +171,7 @@ function M.on_stabilizer_died(id)
     end
 end
 
-function M.on_progress_floor_anomaly(entity)
+function M.on_progress_floor_anomaly(entity, count)
     if not storage.stabilizer then return end
     local key = string.format("%i,%i", entity.position.x, entity.position.y)
     if not storage.stabilizer.selfmade_anomalies[key] then
@@ -188,7 +180,7 @@ function M.on_progress_floor_anomaly(entity)
         storage.stabilizer.selfmade_anomalies[key] = { amount = 0, text = text, position = entity.position }
     end
     local my_anomaly = storage.stabilizer.selfmade_anomalies[key]
-    my_anomaly.amount = my_anomaly.amount + 1
+    my_anomaly.amount = my_anomaly.amount + (count or 1)
     my_anomaly.text.text = { "rabbasca-extra.selfmade-anomaly", my_anomaly.amount }
 end
 

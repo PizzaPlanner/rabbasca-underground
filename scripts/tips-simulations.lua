@@ -139,7 +139,7 @@ function simulation_briefing()
     assert(stab and stab.valid, "Stabilizer not generated")
 
     player.teleport({0, 0}, surface)
-    player.force.technologies["rabbasca-warp-stabilizer-powerspike-1-unlock"].research_recursive()
+    player.force.technologies["rabbasca-powerspike-upgrades"].research_recursive()
 
     game.simulation.camera_player = player
     game.simulation.camera_alt_info = true
@@ -209,6 +209,110 @@ function simulation_briefing()
         }
     }}
     tip_story_init(story_table)
+end
+
+function simulation_manifest()
+    local surface = game.create_surface("rabbasca-underground", game.planets["rabbasca-underground"].prototype.map_gen_settings)
+    underground.init_underground(surface)
+    local stab = storage.stabilizer.entity
+    assert(stab and stab.valid, "Stabilizer not generated")
+
+    local player = game.simulation.create_test_player { name = "Underground worker" }
+    -- player.set_controller{ type = defines.controllers.remote }
+    player.teleport({0, 0}, surface)
+    player.force.technologies["rabbasca-anomaly-studies-2"].research_recursive()
+
+    game.simulation.camera_player = player
+    game.simulation.camera_alt_info = true
+    game.simulation.camera_zoom = 1.5
+    game.simulation.camera_position = { 8, 0 }
+    game.simulation.gui_tooltip_interval = 0.5
+
+    stab.burner.remaining_burning_fuel = underground.fuel.ENERGY_PER_STAB_CELL
+    refuel(false, true)
+
+    local p1 = surface.create_entity {
+        name = "rabbasca-warp-pylon",
+        position = { 8, -4 },
+        force = player.force,
+    }
+    local p2 = surface.create_entity {
+        name = "rabbasca-warp-pylon",
+        position = { 8, 4 },
+        force = player.force,
+    }
+    local miner = surface.create_entity {
+        name = "big-mining-drill",
+        position = { 8, 0 },
+        force = player.force,
+        direction = defines.direction.west
+    }
+    surface.create_entity {
+        name = "steel-chest",
+        position = { 5, 0 },
+        force = player.force,
+    }
+    surface.create_entity {
+        name = "electric-energy-interface",
+        position = { -9, 0 },
+        force = player.force,
+    }
+
+    p1.set_recipe("rabbasca-amplify-anomaly")
+    p2.set_recipe("rabbasca-amplify-anomaly")
+
+    underground.warp.warp_to()
+
+    local story_table =
+    {
+      {
+        {
+          name = "start",
+          condition = story_elapsed_check(3),
+        },
+        {
+            init = function() 
+                underground.on_progress_floor_anomaly(p1, 50)
+                underground.on_progress_floor_anomaly(p2, 100)
+                for _, e in pairs(surface.find_entities_filtered { name = "rabbasca-warp-anomaly" }) do e.destroy{ } end
+            end,
+            condition = story_elapsed_check(8)
+        },
+        {
+          action = function()
+            player.create_local_flying_text{ text = { "rabbasca-extra.tips-info-warp-with-stability", string.format("%i", underground.warp.get_repair_progress() * 100) }, surface = surface, position = game.simulation.camera_position }
+          end
+        },
+        {
+          condition = story_elapsed_check(1),
+          action = function() underground.warp.warp_to() end
+        },
+        {
+          condition = story_elapsed_check(10),
+          action = function()
+            stab.set_recipe("rabbasca-stabilizer-warp-sequence")
+            underground.on_progress_floor_anomaly(p1, 250)
+            underground.on_progress_floor_anomaly(p2, 100)
+          end
+        },
+        {
+          init = function() for _, e in pairs(surface.find_entities_filtered { name = "rabbasca-warp-anomaly" }) do e.amount = e.amount * 0.5 end end,
+          condition = story_elapsed_check(3),
+          action = function()
+            player.create_local_flying_text{ text = { "rabbasca-extra.tips-info-warp-with-stability", string.format("%i", underground.warp.get_repair_progress() * 100) }, surface = surface, position = game.simulation.camera_position }
+          end
+        },
+        {
+          condition = story_elapsed_check(1),
+          action = function() underground.warp.warp_to() end
+        },
+      }
+    }
+
+    tip_story_init(story_table)
+
+
+    -- game.simulation.write{text = "I am on "..player.surface.index..", stab is on "..stab.surface_index}
 end
 
 function simulation_fuel_management()

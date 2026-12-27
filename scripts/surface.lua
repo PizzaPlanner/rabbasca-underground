@@ -99,13 +99,15 @@ function M.force_manifest(data, blocked_pois)
     return false
 end
 
-function M.try_manifest(source, chance_mult, amount_mult, possible_anomalies, existing_pois)
+function M.try_manifest(source, chance_mult, amount_mult, possible_anomalies, existing_pois, show_floating_text)
     if chance_mult <= 0 then return end
     for _, new in pairs(possible_anomalies) do
-        local prob_total = (new.probability or 0) * chance_mult / 100
-        -- for _, player in pairs(game.players) do
-        --     player.create_local_flying_text { text = { "", string.format("Chance for manifestation: %.2f%%", prob_total * 100) }, surface = source.surface, position = source.position }
-        -- end
+        local prob_total = chance_mult / 100
+        if show_floating_text then
+            for _, player in pairs(game.players) do
+                player.create_local_flying_text { text = { "rabbasca-extra.show-manifest-chance", string.format("%i", prob_total * 100) }, surface = source.surface, position = source.position }
+            end
+        end
         if prob_total >= math.random() then
             local p = {
                 name = new.name,
@@ -117,7 +119,7 @@ function M.try_manifest(source, chance_mult, amount_mult, possible_anomalies, ex
                 force = source.force,
                 floor = new.floor
             }
-            if M.force_manifest(p, existing_pois) then return true end
+            if M.force_manifest(p, existing_pois) then return new end
         end
     end
     return false
@@ -156,10 +158,10 @@ function M.replace_entities(surface, config, planet)
             game.print("[color=red][space-location=rabbasca-warp-stabilizer-site] Could not generate [entity="..guaranteed.name.."][/color]")
         end
     end
-    local amount_mult = M.get_next_anomaly_richness() * (0.1 + 0.9 * progress * progress)
-    local chance_mult = 0.2 + 0.8 * progress
+    local amount_mult = M.get_next_anomaly_richness()
+    local chance_mult = 0.2 + 0.8 * progress * progress
     for _, data in pairs(storage.stabilizer.selfmade_anomalies or { }) do
-        M.try_manifest({ position = data.position, quality = "normal", surface = surface }, data.amount * chance_mult, data.amount * amount_mult, anomalies)
+        M.try_manifest({ position = data.position, quality = "normal", surface = surface }, data.amount * chance_mult, data.amount * amount_mult, anomalies, nil, true)
         if data.text then data.text.destroy() end
     end
     storage.stabilizer.selfmade_anomalies = { }
@@ -172,10 +174,12 @@ function M.replace_entities(surface, config, planet)
     storage.stabilizer.anomalies.initial = 0
     storage.stabilizer.anomalies.entities = { }
     storage.stabilizer.extra_anomalies = 0
-    local MANIFEST_BASE_CHANCE = 100
+    local base_chance = 100
     for _, e in pairs(surface.find_entities_filtered { name = "rabbasca-warp-anomaly" }) do
-        if M.try_manifest(e, MANIFEST_BASE_CHANCE * chance_mult, e.amount * amount_mult, anomalies, pois) then
+        local created = M.try_manifest(e, base_chance, e.amount * amount_mult, anomalies, pois)
+        if created then
             e.destroy { }
+            base_chance = base_chance * (created.chance_falloff or 1)
         else
             e.amount = e.amount * amount_mult
             storage.stabilizer.anomalies.initial = storage.stabilizer.anomalies.initial + e.amount

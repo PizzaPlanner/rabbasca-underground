@@ -26,7 +26,7 @@ local stabilizer = util.merge { data.raw["assembling-machine"]["assembling-machi
         hidden_in_factoriopedia = false,
         tall = true,
         selection_priority = 51, -- prio over safe collectors
-        subgroup = "rabbasca-warp-stabilizer",
+        subgroup = "rabbasca-treasurehunt",
         order = "a[stabilizer]",
     } }
 stabilizer.effect_receiver = {
@@ -47,6 +47,7 @@ stabilizer.flags = { "placeable-player", "player-creation" }
 stabilizer.next_upgrade = nil
 stabilizer.deconstruction_alternative = nil
 stabilizer.crafting_categories = { "rabbasca-warp-stabilizer" }
+stabilizer.surface_conditions = { Rabbasca.only_underground(true) }
 stabilizer.autoplace = {
   probability_expression = "0",
   placement_density = 0,
@@ -246,7 +247,7 @@ local anomaly_storage = {
     deconstruction_alternative = nil,
     draw_inventory_content = true,
     max_health = 500,
-    inventory_size = 9,
+    inventory_size = 19,
     picture = table.deepcopy(data.raw["linked-container"]["linked-chest"].picture),
     collision_box = { { -0.8, -0.8 }, { 0.8, 0.8 } },
     selection_box = { { -1, -1 }, { 1, 1 } },
@@ -492,4 +493,23 @@ data:extend{
   make_warp_cell_with_indicator(data.raw["assembling-machine"]["rabbasca-stability-pylon"]),
   make_warp_cell_with_indicator(data.raw["mining-drill"]["rabbasca-collector-pylon"]),
   make_warp_cell_with_indicator(data.raw["spider-vehicle"]["rabbasca-ufo"])
+}
+
+data:extend {
+{
+    type = "virtual-signal",
+    name = "rabbasca-stabilizer-warp-unlocked",
+    icons = Rabbasca.icons({
+        { icon = "__rabbasca-assets__/graphics/icons/warp.png" },
+        { icon = "__base__/graphics/icons/signal/signal-checked-green.png", scale = 0.75, shift = { 8, 8 }, floating = true }
+    }),
+},
+{
+    type = "virtual-signal",
+    name = "rabbasca-stabilizer-warp-locked",
+    icons = Rabbasca.icons({
+        { icon = "__rabbasca-assets__/graphics/icons/warp.png" },
+        { icon = "__base__/graphics/icons/signal/signal-deny.png", scale = 0.75, shift = { 8, 8 }, floating = true }
+    }),
+},
 }

@@ -483,13 +483,13 @@ function M.set_stabilizer_ui(player)
 
     if frame.rabbasca_su_progress then
         frame.rabbasca_su_progress.bar.value = warp.get_repair_progress()
-        frame.rabbasca_su_progress.bar.caption = { "rabbasca-extra.panel-progress", string.format("%.1f", warp.get_repair_progress() * 100), storage.stabilizer.anomalies.current }
+        frame.rabbasca_su_progress.bar.caption = { "rabbasca-extra.panel-progress", string.format("%.1f", warp.get_repair_progress() * 100), warp.is_warp_unlocked() and "virtual-signal.rabbasca-stabilizer-warp-unlocked" or "virtual-signal.rabbasca-stabilizer-warp-locked" }
     end
     if frame.rabbasca_su_progress_ps then
         local level = storage.stabilizer.powerspikes.created
         local progress = 1 - storage.stabilizer.powerspikes.next / storage.stabilizer.powerspikes.required
         frame.rabbasca_su_progress_ps.bar.value = progress
-        frame.rabbasca_su_progress_ps.bar.caption = { "rabbasca-extra.panel-progress-spike", level + 1, storage.stabilizer.powerspikes.next }
+        frame.rabbasca_su_progress_ps.bar.caption = { "rabbasca-extra.panel-progress-spike", level + 2, storage.stabilizer.powerspikes.next }
     end
 end
 

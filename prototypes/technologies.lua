@@ -39,6 +39,11 @@ data:extend{
         hidden = true,
         recipe = "rabbasca-stabilizer-warp-sequence"
       },
+      {
+        type = "unlock-recipe",
+        hidden = true,
+        recipe = "rabbasca-stabilizer-warp-sequence-unlock"
+      },
     },
     unit = {
       time = 60,
@@ -173,6 +178,83 @@ data:extend{
         type = "craft-item",
         item = "rabbasca-restored-knowledge",
         count = 100
+    }
+},
+{
+    type = "technology",
+    name = "rabbasca-headstart-1",
+    icons = Rabbasca.icons({ 
+      { proto = data.raw["item"]["rabbasca-collector-pylon"] },
+      { constant = "capacity" }
+    }, 256),
+    icon_size = 640,
+    prerequisites = { "rabbasca-powerspike-upgrades" },
+    effects = {
+      {
+        type = "nothing",
+        icons = Rabbasca.icons{ { proto = data.raw["item"]["rabbasca-collector-pylon"] } },
+        effect_description = { "rabbasca-extra.headstart-bonus-collector" }
+      }
+    },
+    research_trigger =
+    {
+        type = "craft-item",
+        item = "rabbasca-collector-pylon",
+        count = 1
+    }
+},
+{
+    type = "technology",
+    name = "rabbasca-headstart-2",
+    icons = Rabbasca.icons({ 
+      { proto = data.raw["item"]["rabbasca-stability-pylon"] },
+      { constant = "capacity" }
+    }, 256),
+    prerequisites = { "rabbasca-headstart-1" },
+    effects = {
+      {
+        type = "nothing",
+        icons = Rabbasca.icons{ { proto = data.raw["item"]["rabbasca-powerspike"] } },
+        effect_description = { "rabbasca-extra.headstart-bonus-powerspike" }
+      },
+      {
+        type = "nothing",
+        icons = Rabbasca.icons{ { proto = data.raw["item"]["rabbasca-stability-pylon"] } },
+        effect_description = { "rabbasca-extra.headstart-bonus-stability" }
+      }
+    },
+    research_trigger =
+    {
+        type = "craft-item",
+        item = "rabbasca-stability-pylon",
+        count = 1
+    }
+},
+{
+    type = "technology",
+    name = "rabbasca-headstart-3",
+    icons = Rabbasca.icons({ 
+      { proto = data.raw["item-with-inventory"]["rabbasca-warp-cell-recharging"] },
+      { constant = "capacity" }
+    }, 256),
+    prerequisites = { "rabbasca-headstart-2" },
+    effects = {
+      {
+        type = "nothing",
+        icons = Rabbasca.icons{ { proto = data.raw["item"]["rabbasca-powerspike"] } },
+        effect_description = { "rabbasca-extra.headstart-bonus-powerspike" }
+      },
+      {
+        type = "nothing",
+        icons = Rabbasca.icons{ { proto = data.raw["item-with-inventory"]["rabbasca-warp-cell-recharging"] } },
+        effect_description = { "rabbasca-extra.headstart-bonus-warpcell" }
+      }
+    },
+    research_trigger =
+    {
+        type = "craft-item",
+        item = "rabbasca-warp-cell-recharging",
+        count = 1
     }
 },
 {
@@ -522,8 +604,7 @@ data:extend{
     icons = Rabbasca.icons({
       {proto = data.raw["item"]["rabbasca-powerspike"]},
     }, 256),
-    rabbasca_underground_temporary = true,
-    prerequisites = { "rabbasca-anomaly-studies-1" },
+    prerequisites = { "rabbasca-underground" },
     effects = {
       {
         type = "unlock-recipe",

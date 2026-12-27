@@ -9,7 +9,7 @@ function M.progress_powerspike(num)
         storage.stabilizer.powerspikes.created = storage.stabilizer.powerspikes.created + 1
         storage.stabilizer.powerspikes.required = M.get_powerspike_required(storage.stabilizer.powerspikes.created)
         storage.stabilizer.powerspikes.next = storage.stabilizer.powerspikes.next + storage.stabilizer.powerspikes.required
-        storage.stabilizer.entity.force.print({ "rabbasca-extra.generated-powerspike", storage.stabilizer.powerspikes.created, storage.stabilizer.powerspikes.required }, { sound_path = "utility/achievement_unlocked" })
+        storage.stabilizer.entity.force.print({ "rabbasca-extra.generated-powerspike", storage.stabilizer.powerspikes.created + 1, storage.stabilizer.powerspikes.required }, { sound_path = "utility/achievement_unlocked" })
         local techs = storage.stabilizer.entity.force.technologies
         local tech = techs["rabbasca-powerspike-upgrades"]
         if tech and not tech.researched then
@@ -41,7 +41,7 @@ function M.get_fuel_percentage()
 end
 
 function M.fuel_alert()
-    if not (storage.stabilizer and storage.stabilizer.entity and M.get_fuel_percentage() < 0.25) then return end
+    if not (storage.stabilizer and storage.stabilizer.entity and M.get_fuel_percentage() < 0.5) then return end
     storage.stabilizer.entity.force.add_custom_alert(storage.stabilizer.entity, { type = "entity", name = "rabbasca-warp-stabilizer" }, { "rabbasca-extra.alert-low-fuel" }, true)
     storage.stabilizer.entity.surface.play_sound({position = {0, 0}, path = "rabbasca-stabilizer-low-fuel", override_sound_type = "alert", volume_modifier = 0.5})
 end
@@ -93,7 +93,6 @@ function M.register_stabilizer(s)
         position = { 0, 6 },
         force = s.force
     }
-    -- chest.health = 127
     storage.stabilizer.miners.chest = chest
     local temp = game.create_inventory(4)
     temp.insert({name = "rabbasca-warp-cell-recharging", count = 4})
@@ -114,10 +113,32 @@ function M.register_stabilizer(s)
         }
         warp.register_floorthing(e, true)
     end
-    warp.warp_to({ planet = "aquilo", guaranteed_manifestations = { 
-        { type = "resource", name = "rabbasca-lithium-amide", floor = "volcanic-smooth-stone" },
-        { type = "resource", name = "rabbasca-lithium-amide", floor = "volcanic-smooth-stone" }
-    }})
+    local headstart = s.force.technologies["rabbasca-headstart-1"]
+    if headstart and headstart.researched then
+        for _, ing in pairs(prototypes.recipe["rabbasca-collector-pylon"].ingredients) do
+            if ing.name ~= "rabbasca-powerspike" then
+                inv.insert({name = ing.name, count = ing.amount})
+            end
+        end
+    end
+    headstart = s.force.technologies["rabbasca-headstart-2"]
+    if headstart and headstart.researched then
+        for _, ing in pairs(prototypes.recipe["rabbasca-stability-pylon"].ingredients) do
+            inv.insert({name = ing.name, count = ing.amount})
+        end
+        storage.stabilizer.powerspikes.created = storage.stabilizer.powerspikes.created + 1
+        storage.stabilizer.powerspikes.required = M.get_powerspike_required(storage.stabilizer.powerspikes.created)
+    end
+    headstart = s.force.technologies["rabbasca-headstart-3"]
+    if headstart and headstart.researched then
+        for _, ing in pairs(prototypes.recipe["rabbasca-warp-cell-recharging"].ingredients) do
+            inv.insert({name = ing.name, count = ing.amount})
+        end
+        storage.stabilizer.powerspikes.created = storage.stabilizer.powerspikes.created + 1
+        storage.stabilizer.powerspikes.required = M.get_powerspike_required(storage.stabilizer.powerspikes.created)
+    end
+
+    warp.warp_to({ planet = "aquilo" })
     s.force.print({ "rabbasca-extra.created-underground-stabilizer", s.gps_tag})
 end
 
@@ -148,11 +169,8 @@ function M.update_crafting()
     if recipe == "rabbasca-warp-trace" then
         -- nothing
     elseif recipe == "rabbasca-stabilizer-warp-sequence" then
-        if storage.stabilizer.entity.crafting_progress == 0 and warp.get_repair_progress() >= 0.5 then
-            storage.stabilizer.entity.crafting_progress = 0.01
-        end
         if not warp.is_box_safe({left_top = { x = -4, y = -4 }, right_bottom = { x = 4, y = 4 }}) then
-            storage.stabilizer.entity.crafting_progress = math.min(storage.stabilizer.entity.crafting_progress, 0.1)
+            storage.stabilizer.entity.crafting_progress = 0
             if game.tick % 240 == 0 then
                 for _, player in pairs(storage.stabilizer.entity.force.players) do
                     player.create_local_flying_text { text = {"rabbasca-extra.warp-paused-not-safe" }, surface = storage.stabilizer.entity.surface, position = storage.stabilizer.entity.position }
@@ -209,5 +227,27 @@ script.on_event(prototypes.recipe["rabbasca-warp-trace"].on_crafted_event, funct
     M.progress_powerspike(1)
 end)
 
+local PROGRESS_ON_WARP = prototypes.recipe["rabbasca-stabilizer-warp-sequence"].products[1].amount
+script.on_event(prototypes.recipe["rabbasca-stabilizer-warp-sequence"].on_crafted_event, function(_)
+    if warp.is_warp_unlocked() then
+        if warp.get_repair_progress() >= 1 then
+            M.progress_powerspike(PROGRESS_ON_WARP)
+        end
+        warp.warp_to()
+    else
+        for _, player in pairs(storage.stabilizer.entity.force.players) do
+            player.create_local_flying_text { text = {"rabbasca-extra.warp-paused-not-allowed" }, surface = storage.stabilizer.entity.surface, position = storage.stabilizer.entity.position }
+        end
+    end
+end)
+
+script.on_event(prototypes.recipe["rabbasca-stabilizer-warp-sequence-unlock"].on_crafted_event, function(_)
+    warp.unlock_free_warp()
+    local items = storage.stabilizer.entity.set_recipe("rabbasca-stabilizer-warp-sequence")
+    local trash = storage.stabilizer.entity.get_inventory(defines.inventory.crafter_trash)
+    for _, item in pairs(items) do
+        trash.insert(item)
+    end
+end)
 
 return M

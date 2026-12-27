@@ -47,10 +47,20 @@ data:extend {
     type = "tips-and-tricks-item",
     name = "rabbasca-manifest-anomaly",
     category = "space-age",
-    tag = "[entity=rabbasca-warp-anomaly]",
+    tag = "[recipe=rabbasca-amplify-anomaly]",
     indent = 1,
     order = "r[rabbasca]-u[anomaly]",
-    trigger = { type = "unlock-recipe", recipe = "rabbasca-stabilizer-warp-sequence" },
+    trigger = { type = "unlock-recipe", recipe = "rabbasca-amplify-anomaly" },
+    simulation = {
+        planet = "rabbasca-underground",
+        generate_map = false,
+        checkboard = true,
+        init_update_count = 300,
+        init = [[
+            require("__rabbasca-underground__.scripts.tips-simulations")
+            simulation_manifest()
+        ]],
+    }
 },
 {
     type = "tips-and-tricks-item",
