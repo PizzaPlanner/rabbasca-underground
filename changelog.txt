@@ -1,21 +1,22 @@
 ---------------------------------------------------------------------------------------------------
 Version: 0.13.0
-Date: ????
+Date: 2026-12-27
   Changes:
-    - Resource manifestation chance from anomalies no longer depends on stability (except for selfmade anomalies)
+    - Resource distribution from map generation no longer depends on stability
     - At least one resource patch per warp is now guaranteed
     - Warping now requires either a stability of at least 50% or crafting an unlock recipe
     - Warping at 100% stability now grants bonus powerspike progress
+    - Added recipes to modify chances of which planet the next warp will go to
     - The underground logistics group now also exports the chances for the next planet
-    - The planet is now shown on the space map and in factoriopedia
     - Added headstart technologies, giving bonus items on underground restarts
     - All powerspike upgrades are now unlocked after generating the first powerspike
     - Warp cell storage now starts at 10 slots and can be expanded with powerspikes
-    - Renamed the planet from warpfield stabilizer site to anomaly sectors
     - Psychosis is now much less likely to spiral out of control when ignored
     - Added new reward: Short-range access point
     - Added a new achievement
     - Added simulation for anomaly amplification
+    - The planet is now shown on the space map and in factoriopedia
+    - Renamed the planet from warpfield stabilizer site to anomaly sectors
     - The stabilizer now plays its fuel alert below 50% (was below 25%)
   Balancing:
     - Inactive warp cell recipe now produces two cells instead of one
