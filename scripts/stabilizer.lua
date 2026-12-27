@@ -188,6 +188,10 @@ function M.update_crafting()
             if new_cell then
                 fuel.untether(new_cell.item, true)
             end
+            new_cell = storage.stabilizer.entity.get_inventory(defines.inventory.crafter_output).find_item_stack("rabbasca-warp-cell-recharging")
+            if new_cell then
+                fuel.untether(new_cell.item, true)
+            end
         end
     end
 end
