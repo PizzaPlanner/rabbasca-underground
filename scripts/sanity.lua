@@ -1,6 +1,6 @@
 local M = { 
     EXTEND_PANIC_DURATION = 10 * 60,
-    MAX_PANIC_DURATION = 600 * 60,
+    MAX_PANIC_DURATION = 300 * 60,
     INITIAL_PANIC_DURATION = 30 * 60,
     DURATION_MULT_HAT = 0.5,
     DEFAULT_BUFF_INTERVAL = 4 * 60,
@@ -141,7 +141,7 @@ function M.on_sanity_tick(sticker)
     
     local value = M.get_insanity_stage(sticker)
     if value <= 0 then return end
-    character.begin_crafting { count = 5, recipe = "rabbasca-psychosis", silent = true }
+    character.begin_crafting { count = 3, recipe = "rabbasca-psychosis", silent = true }
     character.player.create_local_flying_text { 
         text = { "rabbasca-extra.i-feel-insane", string.format("%i", value * 100), quality = sticker.quality.name }, 
         position = { x = character.position.x, y = character.position.y - 2 }, 

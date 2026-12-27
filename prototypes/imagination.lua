@@ -28,7 +28,7 @@ data:extend {
     ingredients = { },
     results = {
         { type = "item", name = "rabbasca-psychosis", amount = 0 },
-        { type = "item", name = "rabbasca-rampant-imagination", amount = 1, shared_probability = { min = 0, max = 0.0666 } },
+        { type = "item", name = "rabbasca-rampant-imagination", amount = 1, shared_probability = { min = 0, max = 0.0777 } },
     },
     main_product = "rabbasca-psychosis",
     categories = { "rabbasca-psychosis-manual" }
@@ -124,9 +124,7 @@ data:extend {
     },
     results = {
         { type = "item", name = "rabbasca-imaginary-science-pack", amount = 1, independent_probability = 0.333, },
-        { type = "item", name = "rabbasca-contained-imagination", amount = 1, independent_probability = 0.99, ignored_by_stats = 1, ignored_by_productivity = 1 },
-        { type = "item", name = "rabbasca-contained-imagination", amount = 1, independent_probability = 0.99, ignored_by_stats = 1, ignored_by_productivity = 1 },
-        { type = "item", name = "rabbasca-contained-imagination", amount = 1, independent_probability = 0.99, ignored_by_stats = 1, ignored_by_productivity = 1 },
+        { type = "item", name = "rabbasca-contained-imagination", amount = 3, ignored_by_stats = 3, ignored_by_productivity = 3 },
     },
     main_product = "rabbasca-imaginary-science-pack",
     categories = { "rabbasca-psychosis" }
@@ -141,7 +139,7 @@ data:extend {
     subgroup = "rabbasca-imagination",
     order = "e[science-pack]",
     enabled = false,
-    energy_required = 17,
+    energy_required = 15,
     allow_productivity = false,
     allow_quality = false,
     auto_recycle = false,
